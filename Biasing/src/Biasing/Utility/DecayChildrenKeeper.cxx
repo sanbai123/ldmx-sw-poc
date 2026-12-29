@@ -1,0 +1,41 @@
+#include "Biasing/Utility/DecayChildrenKeeper.h"
+
+/*~~~~~~~~~~~~*/
+/*   Geant4   */
+/*~~~~~~~~~~~~*/
+#include "G4Track.hh"
+#include "G4VProcess.hh"
+
+/*~~~~~~~~~~~~~*/
+/*   SimCore   */
+/*~~~~~~~~~~~~~*/
+#include "SimCore/G4User/UserTrackInformation.h"
+
+namespace biasing {
+namespace utility {
+
+DecayChildrenKeeper::DecayChildrenKeeper(
+    const std::string& name, framework::config::Parameters& parameters)
+    : simcore::UserAction(name, parameters) {
+  parents_ = parameters.get<std::vector<int>>("parents");
+}
+
+DecayChildrenKeeper::~DecayChildrenKeeper() {}
+
+void DecayChildrenKeeper::postUserTrackingAction(const G4Track* track) {
+  const auto& particle_map{getCurrentParticleMap()};
+  if (particle_map.find(track->GetParentID()) != particle_map.end()) {
+    const int& parent_pdg{particle_map.at(track->GetParentID()).getPdgID()};
+    for (const int& parent : parents_) {
+      if (parent_pdg == parent) {
+        simcore::UserTrackInformation::get(track)->setSaveFlag(true);
+        break;
+      }  // parent is an interesting one
+    }  // loop through interesting parent options
+  }  // parent is in particle map
+}
+
+}  // namespace utility
+}  // namespace biasing
+
+DECLARE_ACTION(biasing::utility::DecayChildrenKeeper)

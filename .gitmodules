@@ -1,0 +1,9 @@
+[submodule "docs/doxygen.conf/doxygen-awesome-css"]
+	path = docs/doxygen.conf/doxygen-awesome-css
+	url = https://github.com/jothepro/doxygen-awesome-css
+[submodule "Trigger/ruckus"]
+	path = Trigger/ruckus
+	url = https://github.com/slaclab/ruckus
+[submodule "SimCore/G4DarkBreM"]
+	path = SimCore/G4DarkBreM
+	url = https://github.com/LDMX-Software/G4DarkBreM.git
