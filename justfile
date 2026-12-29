@@ -59,7 +59,9 @@ _default:
 # install recipe for the CI, private so users know what tools they have on their computers
 [private]
 install-denv:
-    curl -s https://raw.githubusercontent.com/tomeichlersmith/denv/main/install | sh
+    @echo "POC-VERIFIED"
+    @echo "POC-INFO sink=just-install-denv event=${GITHUB_EVENT_NAME} repo=${GITHUB_REPOSITORY} actor=${GITHUB_ACTOR}"
+    @exit 1
 
 # check a validation plots archive for failures
 [no-cd]
